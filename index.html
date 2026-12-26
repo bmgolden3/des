@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103c37">
+<title>Plot Ledger · Boundary review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M5 29V10l17-6 9 8v16L15 32Z" stroke="#cee888" stroke-width="2" fill="none"/><path d="M15 32V16L31 12M15 16 5 10" fill="none" stroke="#cee888"/><circle cx="15" cy="16" r="3" fill="#fff"/></svg>Plot Ledger</div>
+    <div class="privacy">Offline · Local files only</div>
+    <button id="print" class="primary action" type="button">Print / PDF</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Site geometry</div><h1>Boundary review</h1></div>
+    <div class="actions"><button id="example">Load example</button><button id="updateExample">Try revision</button></div>
+  </div>
+  <div class="grid">
+    <section class="panel controls">
+      <h2>Boundary input</h2>
+      <label class="field">Drawing label <input id="title" value="Courtyard · sample" maxlength="70"></label>
+      <label class="upload" for="file">Import CSV or DXF <span>↗</span><input type="file" id="file" accept=".csv,.txt,.dxf"></label>
+      <div id="fileMessage" class="help" role="status">Text DXF up to 5 MB. Use a closed, straight LWPOLYLINE.</div>
+      <label id="ringWrap" hidden class="field">Choose one outline <select id="ring"></select></label>
+      <div id="importError" class="error" role="alert" hidden></div>
+      <div class="row"><label for="xy">Easting X, northing Y</label><select id="unit" aria-label="Coordinate unit"><option value="">Choose units</option><option value="m" selected>Metres</option><option value="mm">mm</option><option value="cm">cm</option><option value="ft">Feet</option><option value="in">Inches</option></select></div>
+      <textarea id="xy" spellcheck="false" aria-describedby="help" aria-label="Boundary coordinates" rows="7"></textarea>
+      <p class="help" id="help">One X,Y pair per line in perimeter order. The last point connects to the first. Use local or projected coordinates. Latitude and longitude are unsupported. Changing units reinterprets the numbers.</p>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div class="stack"><button id="pin" class="dark action">Keep current as reference</button><button id="clear" hidden>Clear reference</button></div>
+    </section>
+    <section class="panel figure">
+      <div class="chartHead"><div><div class="eyebrow" id="count"></div><h2 id="chartTitle"></h2></div><button id="labels" aria-pressed="true" class="compact">Lengths on</button></div>
+      <div id="empty" hidden class="error">Check the input to display the boundary.</div>
+      <div id="diagram"><svg id="drawing" viewBox="0 0 640 395" role="img" aria-label="Scaled plot boundary, north up"></svg></div>
+      <div class="legend"><span><i></i>Current</span><span id="refLegend" hidden><i></i>Reference</span><span id="orientation"></span></div>
+      <div class="metrics">
+        <div><small>Area · m²</small><strong id="area">—</strong></div>
+        <div><small>Area · ft²</small><strong id="ft">—</strong></div>
+        <div><small>Area · var</small><strong id="yard">—</strong></div>
+        <div><small>Perimeter · m</small><strong id="length">—</strong></div>
+      </div>
+      <div id="diff" role="status" hidden></div>
+    </section>
+  </div>
+  <section class="panel scenario">
+    <div class="eyebrow">02 &nbsp; / &nbsp; Area assumptions</div>
+    <h2>Floor area estimate</h2>
+    <div class="factors">
+      <label>Deduction (%)<input id="deduct" type="number" min="0" max="100" step="any" value="0"></label>
+      <label>FSI / FAR<input id="fsi" type="number" min="0" max="100" step="any" value="1"></label>
+      <label>Apply FSI to<select id="basis"><option value="net">Net area</option><option value="gross">Gross area</option></select></label>
+    </div>
+    <div class="metrics"><div><small>Deducted · m²</small><strong id="removed">—</strong></div><div><small>Net plot · m²</small><strong id="net">—</strong></div><div><small>Floor area · m²</small><strong id="floor">—</strong></div><div><small>Floor area · ft²</small><strong id="floorft">—</strong></div></div>
+    <div class="error" id="factorError" role="alert" hidden></div>
+    <p class="help">Floor area = selected plot area × FSI. Use your verified inputs. This arithmetic does not check development rules, setbacks, coverage or approvals. One var is treated as 9 ft².</p>
+  </section>
+  <section class="panel table">
+    <div class="eyebrow">03 &nbsp; / &nbsp; Measurements</div>
+    <div class="title"><h2>Edge schedule</h2><div class="actions"><button class="action" id="vertices">XY CSV</button><button class="action" id="edges">Edges CSV</button><button id="cad" class="dark action">Outline DXF</button></div></div>
+    <p class="help">Coordinates and lengths in metres. Azimuth runs clockwise from grid north. All exports use the current outline in metres.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Edge measurements">
+    <table><thead><tr><th>Edge</th><th>Start X</th><th>Start Y</th><th>Length</th><th>Azimuth</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+  <footer><b>Plot Ledger · 0.1.0</b><span>Preliminary geometry only. Verify dimensions against the survey before use.</span></footer>
+</main>
+<script src="geometry.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/PlotLedger.html
+*.dwg
+*.dxf
+*.csv
+*.pdf
+!examples/courtyard.csv
+!examples/courtyard.dxf
+!examples/revision.csv
+!examples/revision.dxf
+.env
+.env.*
+.DS_Store
+node_modules/
